@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FairRide | Your Campus, Your Ride</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+  <header>
+    <h2>🛺 FairRide</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#booking">Book Ride</a>
+      <a href="#rides">My Rides</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <p class="tag">LPU CAMPUS PILOT</p>
+    <h1>Your Campus.<br>Your Ride.<br><span>Your Fair Fare.</span></h1>
+    <p>Transparent fares. Better rides. More control.</p>
+    <button onclick="showBooking()">Book Your Ride →</button>
+  </section>
+
+ 
+<section class="booking" id="booking">
+  <h2>Smart Fare Calculator</h2>
+  <div class="map-heading">
+  <h3>Explore Your Route</h3>
+  <p>View your pickup and destination on the map.</p>
+</div>
+
+<div id="fairride-map"></div>
+  <p>Select your journey to see the estimated fare.</p>
+
+  <div class="booking-grid">
+    <div>
+      <label for="pickup">Pickup Location</label>
+      <select id="pickup" onchange="calculateFare()">
+        <option>LPU Main Gate</option>
+        <option>Law Gate</option>
+        <option>Uni Mall</option>
+        <option>Phagwara Railway Station</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="drop">Drop Location</label>
+      <select id="drop" onchange="calculateFare()">
+        <option>Law Gate</option>
+        <option>LPU Main Gate</option>
+        <option>Uni Mall</option>
+        <option>Phagwara Railway Station</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="fare-estimate">
+    <p>YOUR ESTIMATED FARE</p>
+    <h2 id="estimatedFare">₹--</h2>
+    <p id="routeInfo">Select your route</p>
+    <small>Illustrative prototype estimate, not an official fare.</small>
+  </div>
+
+  <label for="fare">Driver's Demanded Fare (₹)</label>
+  <input
+    type="number"
+    id="fare"
+    placeholder="Enter driver's demanded fare"
+    min="1"
+    max="5000"
+    oninput="compareFare()"
+  >
+
+  <div id="fareComparison" class="fare-comparison">
+    Enter the driver's fare to compare.
+  </div>
+
+  <p class="note">
+    Always discuss and confirm the fare with your driver before starting.
+  </p>
+
+  <button onclick="bookRide()">Confirm Fare Agreement</button>
+</section>
+
+<section id="confirmation" class="confirmation-screen" hidden>
+  <div class="confirmation-card">
+    <div class="success-icon">✓</div>
+    <h2>Ride Confirmed!</h2>
+    <p>Your fare agreement has been successfully recorded.</p>
+
+    <div class="booking-id">
+      Booking ID: <strong id="confirmRideId"></strong>
+    </div>
+
+    <div class="receipt-details">
+      <div>
+        <span>Pickup Location</span>
+        <strong id="confirmPickup"></strong>
+      </div>
+      <div>
+        <span>Destination</span>
+        <strong id="confirmDrop"></strong>
+      </div>
+      <div>
+        <span>Estimated Fare</span>
+        <strong id="confirmEstimate"></strong>
+      </div>
+      <div>
+        <span>Agreed Fare</span>
+        <strong id="confirmFare"></strong>
+      </div>
+    </div>
+
+    <div class="confirmed-status">✓ FARE AGREEMENT RECORDED</div>
+
+    <button onclick="backToBooking()">Back to FairRide</button>
+  </div>
+</section>
+
+
+  <section class="rides" id="rides">
+    <h2>My Rides</h2>
+    <div id="rideList">
+      <p>No rides booked yet.</p>
+    </div>
+  </section>
+
+  <footer>
+    <h3>FairRide</h3>
+    <p>Your Campus. Your Ride. Your Fair Fare.</p>
+    <p>© 2026 FairRide Prototype</p>
+  </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
